@@ -129,17 +129,17 @@
           "summary": "Built an interdisciplinary AI community and launched “AI for ALL,” a series of workshops, discussions, and mentorship programs that bring AI literacy to students from every academic background."
         },
         {
-          "id": "youthbuild",
-          "short": "YouthBuild",
-          "org": "YouthBuild Program",
-          "role": "Co-Founder and Standing Council Member",
-          "period": "Aug. 2022 – Jul. 2024",
+          "id": "bpachina",
+          "short": "BPA China",
+          "org": "Business Professionals of America",
+          "orgUrl": "https://www.bpa.org/",
+          "role": "China Office President",
+          "period": "Aug. 2022 – Aug. 2023",
           "metrics": [
-            { "value": "300+", "label": "student members" },
-            { "value": "10+", "label": "partner organizations" },
-            { "value": "10+", "label": "charity projects led" }
+            { "value": "50+", "label": "certified BPA clubs" },
+            { "value": "4", "label": "national networking events" }
           ],
-          "summary": "Co-authored the High School Volunteer Handbook, developed a cloud-based platform for sharing volunteer services, and led large-scale offline charity projects with the Shaanxi Charity Organization."
+          "summary": "Reformed BPA's Leadership Program and pioneered the Nationwide Public Interest Co-op Program, expanding leadership development and community engagement while strengthening organizational reach and cross-chapter collaboration."        
         }
       ]
     }
