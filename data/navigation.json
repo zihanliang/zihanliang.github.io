@@ -16,6 +16,11 @@
       "visible": true
     },
     {
+      "text": "Projects",
+      "href": "projects.qmd",
+      "visible": true
+    },
+    {
       "text": "Experiences",
       "href": "experiences.qmd",
       "visible": true

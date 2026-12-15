@@ -717,6 +717,92 @@ function renderResearchPage(data) {
 <script src="assets/js/research.js"></script>`;
 }
 
+const projectLinkOrder = [
+  { key: "demo", label: "Live demo" },
+  { key: "app", label: "Open tool" },
+  { key: "paper", label: "Paper" },
+  { key: "code", label: "Code" },
+  { key: "video", label: "Video" },
+  { key: "slides", label: "Slides" }
+];
+
+function renderProjectImage(image, className, { eager = false } = {}) {
+  if (!image?.src) return "";
+  const size = image.width && image.height ? `width="${image.width}" height="${image.height}"` : "";
+  const loading = eager ? `loading="eager" fetchpriority="high"` : `loading="lazy"`;
+  return `<img class="${className}" src="${escapeHtml(image.src)}" alt="${escapeHtml(image.alt || "")}" ${size} ${loading} decoding="async">`;
+}
+
+function renderProjectLinks(links = {}) {
+  const items = projectLinkOrder.filter(({ key }) => links[key]);
+  if (items.length === 0) return "";
+  return `<p class="project-card-links">${items
+    .map(
+      ({ key, label }) =>
+        `<a href="${escapeHtml(links[key])}" target="_blank" rel="noopener noreferrer">${label}<span aria-hidden="true"> ↗</span></a>`
+    )
+    .join("")}</p>`;
+}
+
+function renderProjectAward(award) {
+  if (!award) return "";
+  const text = [award.place, award.event].filter(Boolean).map(escapeHtml).join(", ");
+  return `<p class="project-card-award">${text}${award.prize ? `<span> · ${escapeHtml(award.prize)}</span>` : ""}</p>`;
+}
+
+// One project as a card: a plate with its real interface (an optional phone
+// inset stands at the lower right), then its kind, name, award, one sentence,
+// collaborators, and links. The title link covers the whole card.
+function renderProjectCard(entry, { eager }) {
+  const { main, inset } = entry.images || {};
+  const href = entry.titleUrl || Object.values(entry.links || {})[0] || "";
+  const title = escapeHtml(entry.title || "");
+  const meta = [entry.year, entry.kind].filter(Boolean).map(escapeHtml).join('<span aria-hidden="true"> · </span>');
+  return `
+    <article class="project-card" id="${escapeHtml(entry.id || "")}" data-reveal>
+      <div class="project-plate${inset ? " has-inset" : ""}${main ? "" : " is-empty"}">
+        ${renderProjectImage(main, "project-plate-main", { eager })}
+        ${inset ? renderProjectImage(inset, "project-plate-inset", { eager }) : ""}
+      </div>
+      <div class="project-card-body">
+        ${meta ? `<p class="project-card-meta">${meta}</p>` : ""}
+        <h3 class="project-card-title">${
+          href
+            ? `<a class="project-card-link" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${title}</a>`
+            : title
+        }</h3>
+        ${renderProjectAward(entry.award)}
+        ${entry.tldr ? `<p class="project-card-text">${escapeHtml(entry.tldr)}</p>` : ""}
+        ${entry.with ? `<p class="project-card-with">With ${escapeHtml(entry.with)}</p>` : ""}
+        ${renderProjectLinks(entry.links)}
+      </div>
+    </article>`;
+}
+
+// A section's optional title heads a group of cards (e.g. "Planned").
+function renderProjectsPage(data) {
+  const sections = (data.sections || []).filter((section) => (section.entries || []).length > 0);
+  let index = 0;
+  return `
+<div class="site-shell projects-page" aria-label="Projects">
+  <header class="exp-header projects-header">
+    <h2 id="page-first-title" class="section-title page-first-title">${escapeHtml(data.pageTitle || "Projects")}</h2>
+    <p class="exp-intro">${data.pageIntro || ""}</p>
+  </header>
+  ${sections
+    .map(
+      (section) => `
+  <section class="projects-group" id="${escapeHtml(section.id || "")}">
+    ${section.title ? `<h2 class="projects-group-title">${escapeHtml(section.title)}</h2>` : ""}
+    <div class="project-grid">${section.entries.map((entry) => renderProjectCard(entry, { eager: index++ < 2 })).join("")}</div>
+  </section>`
+    )
+    .join("")}
+</div>
+
+<script src="assets/js/projects.js"></script>`;
+}
+
 function renderExperiencesPage(data) {
   const today = getTodayValue();
   const sections = data.sections || [];
@@ -816,7 +902,7 @@ function renderZhPage({ homeHero, chineseHome, contact, research, experiences })
     )
     .join("");
   const collaborativeSection = (research.sections || []).find(
-    (section) => section.title === "Collaborative Research Projects"
+    (section) => section.title === "Research Assistantships"
   );
   const experienceSections = (experiences.sections || [])
     .map(
@@ -859,7 +945,7 @@ function renderZhPage({ homeHero, chineseHome, contact, research, experiences })
   </section>
 
   <section class="zh-scholar-block">
-    <h2 class="section-title">合作研究项目 <span>Collaborative Research Projects</span></h2>
+    <h2 class="section-title">科研助理经历 <span>Research Assistantships</span></h2>
     <div id="zh-collaborative-projects" class="scholar-entry-list">${(collaborativeSection?.entries || [])
       .map(renderZhCompactEntry)
       .join("")}</div>
@@ -892,7 +978,7 @@ ${renderZhBeyond(chineseHome.beyond)}
 
 await mkdir(outputDir, { recursive: true });
 
-const [hero, about, news, beyond, homeResearch, contact, research, experiences, notes, chineseHome] =
+const [hero, about, news, beyond, homeResearch, contact, research, experiences, notes, chineseHome, projects] =
   await Promise.all([
     readJson("data/home/hero.json"),
     readJson("data/home/about.json"),
@@ -903,7 +989,8 @@ const [hero, about, news, beyond, homeResearch, contact, research, experiences, 
     readJson("data/research/sections.json"),
     readJson("data/experiences/sections.json"),
     readJson("data/notes/sections.json"),
-    readJson("data/zh/home.json")
+    readJson("data/zh/home.json"),
+    readJson("data/projects/sections.json")
   ]);
 
 await addNotePageCounts(notes);
@@ -911,6 +998,7 @@ await addNotePageCounts(notes);
 await Promise.all([
   writeFragment("index", renderHome({ hero, about, news, beyond, research: homeResearch, contact })),
   writeFragment("research", renderResearchPage(research)),
+  writeFragment("projects", renderProjectsPage(projects)),
   writeFragment("experiences", renderExperiencesPage(experiences)),
   writeFragment("notes", renderNotesPage(notes)),
   writeFile(

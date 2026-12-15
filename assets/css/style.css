@@ -1337,6 +1337,110 @@ section { margin-bottom: clamp(4.3rem, 9vw, 8.5rem); }
 .pub-topics { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
 .pub-topics li { padding: 0.28rem 0.55rem; color: var(--ink-soft); background: var(--paper-deep); font-size: 0.72rem; font-weight: 700; line-height: 1.3; }
 
+/* Projects: a grid of equal cards. Each card is a plate one tone off the page
+   holding the project's real interface, then its kind, name, award, one
+   sentence, and links. The title link covers the card. */
+.projects-page .exp-header .page-first-title { margin: 0 0 1.2rem !important; }
+.projects-header { margin-bottom: clamp(3rem, 7vw, 5.5rem); }
+
+.projects-group + .projects-group { margin-top: clamp(5rem, 11vw, 9rem); }
+.projects-group-title {
+  margin: 0 0 clamp(1.6rem, 3.5vw, 2.4rem);
+  padding-bottom: 0 !important;
+  color: var(--ink);
+  border-bottom: 0 !important;
+  font-family: var(--serif);
+  font-size: clamp(1.9rem, 3vw, 2.6rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(3rem, 6vw, 5rem) clamp(1.5rem, 3.5vw, 3rem);
+}
+
+.project-card { position: relative; display: flex; flex-direction: column; scroll-margin-top: 6rem; }
+
+.project-plate {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 16 / 11;
+  padding: 7%;
+  overflow: hidden;
+  background: var(--paper-deep);
+}
+
+.project-plate img { display: block; height: auto; transition: transform 700ms var(--ease); }
+.project-plate-main { width: 100%; max-height: 100%; object-fit: contain; }
+.project-plate.has-inset { justify-content: flex-start; padding-right: 5%; }
+.project-plate.has-inset .project-plate-main { width: 80%; }
+.project-plate-inset {
+  position: absolute;
+  right: 5%;
+  bottom: 7%;
+  width: 22%;
+}
+
+.project-card-body { padding-top: clamp(1.2rem, 2.2vw, 1.6rem); }
+.project-card-meta { margin: 0 0 0.5rem; color: var(--ink-soft); font-size: 0.92rem; font-weight: 600; line-height: 1.5; }
+.project-card-title {
+  margin: 0 0 0.7rem;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(1.9rem, 2.7vw, 2.45rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.project-card-title a { color: inherit; text-decoration: none; transition: color 200ms ease; }
+.project-card-link::after { position: absolute; inset: 0; z-index: 1; content: ""; }
+.project-card-link:focus-visible { outline: none; }
+.project-card:has(.project-card-link:focus-visible) { outline: 2px solid var(--forest); outline-offset: 8px; }
+
+.project-card-award { margin: 0 0 0.75rem; color: var(--forest); font-size: 0.98rem; font-weight: 700; line-height: 1.5; }
+.project-card-award span { font-variant-numeric: lining-nums; }
+.project-card-text { max-width: 38rem; margin: 0; color: var(--ink); font-size: 1rem; line-height: 1.68; }
+.project-card-with { margin: 0.6rem 0 0; color: var(--ink-soft); font-size: 0.95rem; line-height: 1.6; }
+
+.project-card-links { position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; margin: 1rem 0 0; }
+.project-card-links a {
+  color: var(--forest);
+  font-size: 0.98rem;
+  font-weight: 700;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  transition: color 180ms ease;
+}
+
+.project-card-links a:hover { color: var(--forest-deep); }
+.project-card-links a:focus-visible { outline: 2px solid var(--forest); outline-offset: 3px; }
+
+@media (hover: hover) {
+  .project-card:hover .project-plate-main { transform: scale(1.025); }
+  .project-card:hover .project-plate-inset { transform: translateY(-6px); }
+  .project-card:hover .project-card-title { color: var(--forest); }
+}
+
+/* Entrances: only when the script has run, so nothing stays hidden without it. */
+.projects-page.can-reveal .will-reveal { opacity: 0; transform: translateY(28px); transition: opacity 700ms ease, transform 900ms var(--ease); }
+.projects-page.can-reveal .will-reveal.is-in { opacity: 1; transform: none; }
+.projects-page.can-reveal .project-grid > .will-reveal:nth-child(2n).is-in { transition-delay: 90ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .projects-page.can-reveal .will-reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .project-plate img { transition: none; }
+}
+
+@media (max-width: 720px) {
+  .project-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
 /* Chinese page */
 .zh-page { font-family: var(--zh-sans); }
 .zh-page .hero-title,

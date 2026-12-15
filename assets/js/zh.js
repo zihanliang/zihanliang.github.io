@@ -182,7 +182,7 @@ function renderPaperSections(researchData) {
 
 function renderCollaborativeProjects(researchData) {
   const section = (researchData.sections || []).find(
-    (item) => item.title === "Collaborative Research Projects"
+    (item) => item.title === "Research Assistantships"
   );
 
   setHtml(

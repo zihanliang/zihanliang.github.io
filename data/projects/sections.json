@@ -1,0 +1,62 @@
+{
+  "pageTitle": "Projects",
+  "pageIntro": "Apps, prototypes, and tools I build alongside my research, from what I am working on now to what comes next. Papers and theses are on the <a href=\"research.html\">Research</a> page.",
+  "sections": [
+    {
+      "id": "projects",
+      "entries": [
+        {
+          "id": "ladder",
+          "title": "Ladder",
+          "titleUrl": "https://www.zihanliang.com/ladder-demo/",
+          "tldr": "A phone app and browser extension that checks the health claims in social videos against published research, then explains in plain words where a claim goes further than the study behind it.",
+          "year": "2026",
+          "kind": "App and browser extension",
+          "images": {
+            "main": {
+              "src": "figures/projects/ladder-extension.webp",
+              "alt": "The Ladder browser extension open beside a podcast video, rating the claim that mouth taping is safe for everyone and listing where it goes further than the research.",
+              "width": 1800,
+              "height": 1173
+            },
+            "inset": {
+              "src": "figures/projects/ladder-phone-compare.webp",
+              "alt": "The Ladder phone app setting a video's claim that collagen gummies erase wrinkles in seven days beside what 23 studies actually found.",
+              "width": 640,
+              "height": 1341
+            }
+          },
+          "award": {
+            "place": "First runner-up",
+            "event": "YTH Live Global 2026 Innovation Challenge",
+            "prize": "$2,000"
+          },
+          "links": {
+            "demo": "https://www.zihanliang.com/ladder-demo/"
+          },
+          "with": "Yixuan (Kathy) Liu"
+        },
+        {
+          "id": "causal-graph-workbench",
+          "title": "Causal Graph Workbench",
+          "titleUrl": "https://www.zihanliang.com/causal-graph-workbench/",
+          "tldr": "Takes a causal graph and a dataset and returns the variables to adjust for, the estimated effect, and the arrows the conclusion rests on. Runs entirely in the browser, so data is never uploaded.",
+          "year": "2026",
+          "kind": "Web app",
+          "images": {
+            "main": {
+              "src": "figures/projects/causal-graph-workbench.webp",
+              "alt": "Causal Graph Workbench showing a worked example: a graph of training, earnings, and their confounders, with the arrows that carry the effect drawn in orange.",
+              "width": 1800,
+              "height": 1125
+            }
+          },
+          "links": {
+            "app": "https://www.zihanliang.com/causal-graph-workbench/",
+            "code": "https://github.com/zihanliang/causal-graph-workbench"
+          }
+        }
+      ]
+    }
+  ]
+}

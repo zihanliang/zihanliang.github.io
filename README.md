@@ -3,7 +3,7 @@
 Source repository for a personal academic website (Quarto + vanilla frontend).
 
 - Live site: https://www.zihanliang.com
-- Purpose: Hosts the Home, CV, Research, AI Conference Deadlines, Experiences, and Study Notes pages
+- Purpose: Hosts the Home, CV, Research, Projects, AI Conference Deadlines, Experiences, and Study Notes pages
 
 ## Tech Stack
 
@@ -17,6 +17,7 @@ Source repository for a personal academic website (Quarto + vanilla frontend).
 - `index.qmd`: Home page skeleton, content from `data/home/*.json`
 - `cv.qmd`: CV page (links to the PDF and first-page preview generated from `zihan_liang_academic_cv/cv.tex` during deployment)
 - `research.qmd`: Research page, content from `data/research/sections.json`
+- `projects.qmd`: Projects page (apps, prototypes, and tools), content from `data/projects/sections.json`
 - `deadlines.qmd`: Live AI conference deadline tracker with a published data snapshot fallback
 - `experiences.qmd`: Experiences page, content from `data/experiences/sections.json`
 - `notes.qmd`: Study Notes page, content from `data/notes/sections.json`
@@ -26,7 +27,13 @@ Source repository for a personal academic website (Quarto + vanilla frontend).
 
 - `data/home/`: Home modules (hero/about/research/news/beyond/contact)
 - `data/navigation.json`: Navbar visibility controls (applied to the pages at build time)
-- `data/research/sections.json`: Publications, software, manuscripts, collaborative projects
+- `data/research/sections.json`: Publications, manuscripts, theses, research assistantships
+- `data/projects/sections.json`: Projects, shown as a grid of equal cards in file order. Each entry takes
+  `title`, `titleUrl` (where the card leads), `year`, `kind`, `tldr` (one sentence), `with`
+  (collaborators), `award` (`place`, `event`, `prize`), `images.main` (an interface screenshot) and an
+  optional `images.inset` (a phone screen set at the lower right), and `links` (`demo`, `app`, `paper`,
+  `code`, `video`, `slides`). Screenshots live in `figures/projects/`. To group cards, add another
+  section with a `title` (e.g. "Planned"); a section with no entries is left off the page
 - `data/deadlines-snapshot.json`: Fallback snapshot for the conference deadline tracker
 - `data/experiences/sections.json`: Education, teaching, industry, leadership experiences
 - `data/notes/sections.json`: Notes catalog and download links
@@ -49,6 +56,7 @@ Source repository for a personal academic website (Quarto + vanilla frontend).
 - `assets/js/research.js`: Research page rendering
 - `assets/js/deadlines.js`: Conference data loading, filtering, timezone conversion, and countdowns
 - `assets/js/experiences.js`: Experiences page rendering
+- `assets/js/projects.js`: Projects page card entrances (the page is complete without it)
 - `assets/js/notes.js`: Notes language filter (the catalog and PDF page counts are pre-rendered at build time)
 - `assets/js/note-reader.js`: Note reader table of contents (current-section highlight, collapsible on phones)
 - `scripts/build-note-sources.mjs`: Prepares web notes (reader stubs, LaTeX compiles, figure SVGs)
@@ -161,6 +169,6 @@ Core config file: `_quarto.yml`
 - `project.output-dir: docs`
 - `project.resources`: Files copied to output (`CNAME`, `data/`, the WOFF2 fonts, `figures/`, `icon/`, `notes/*.pdf`, the generated CV PDF, and its first-page preview)
 - `website.image` and `open-graph` / `twitter-card`: The default preview image for shared links
-- `website.navbar`: Top navigation (Home/CV/Research/Experiences/Study Notes)
+- `website.navbar`: Top navigation (Home/CV/Research/Projects/Experiences/Study Notes/AI Deadlines)
 - `data/navigation.json`: Navbar entries to show (`visible: true` or `false`), applied by `scripts/apply-navigation.mjs` after each render
 - `format.html.css`: `assets/css/style.css`

@@ -47,6 +47,8 @@ website:
         href: cv.qmd
       - text: "Research"
         href: research.qmd
+      - text: "Projects"
+        href: projects.qmd
       - text: "Experiences"
         href: experiences.qmd
       - text: "Study Notes"
