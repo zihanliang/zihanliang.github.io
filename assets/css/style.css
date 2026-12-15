@@ -912,6 +912,7 @@ section { margin-bottom: clamp(4.3rem, 9vw, 8.5rem); }
 /* Research and experiences */
 .scholar-page,
 .notes-page,
+.projects-page,
 .cv-shell { padding-top: clamp(3.5rem, 7vw, 6.6rem); }
 
 .scholar-sections { display: grid; gap: clamp(4.5rem, 9vw, 8rem); }
