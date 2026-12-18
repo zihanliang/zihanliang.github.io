@@ -152,41 +152,75 @@
       "title": "Research Assistantships",
       "entries": [
         {
+          "id": "duke-graduate-research",
+          "title": "Graduate Student Researcher",
+          "institution": "Duke University",
+          "department": "Department of Biostatistics & Bioinformatics",
+          "advisor": {
+            "text": "Prof. Anru Zhang",
+            "url": "https://anruzhang.github.io/"
+          },
+          "period": "Present",
+          "logo": "figures/research/duke-university.jpg",
+          "tldr": "Develop reliable representation learning methods for irregular and incomplete longitudinal and multimodal clinical data."
+        },
+        {
+          "id": "emory-xiong-research",
+          "title": "Undergraduate Researcher",
+          "institution": "Emory University",
+          "department": "Department of Data and Decision Sciences",
+          "advisor": {
+            "text": "Prof. Ruoxuan Xiong",
+            "url": "https://www.ruoxuanxiong.com/"
+          },
+          "period": "Jan. 2025 – Aug. 2026",
+          "logo": "figures/research/emory-university.png",
+          "tldr": "Developed causal learning methods for clinical records with informative missingness and modeled how user preferences evolve when review feedback is selectively observed."
+        },
+        {
+          "id": "emory-emami-research",
+          "title": "Undergraduate Researcher",
+          "institution": "Emory University",
+          "department": "Department of Computer Science",
+          "advisor": {
+            "text": "Prof. Ali Emami",
+            "url": "https://ali-emami.com/"
+          },
+          "period": "Dec. 2025 – Jun. 2026",
+          "logo": "figures/research/emory-university.png",
+          "tldr": "Co-developed DART to improve how language models judge when demographic differences matter while reducing harmful reasoning introduced by fine-tuning."
+        },
+        {
           "id": "care-lab",
-          "titleParts": [
-            "Research Assistant at ",
-            {
-              "text": "Collective Action & Research for Equity (CARE) Lab",
-              "url": "https://www.azraismail.me/the-care-lab"
-            },
-            ", Emory University"
-          ],
+          "title": "Research Assistant",
+          "institution": "Emory University",
+          "department": "Department of Biomedical Informatics",
+          "lab": {
+            "text": "Collective Action & Research for Equity (CARE) Lab",
+            "url": "https://www.azraismail.me/the-care-lab"
+          },
+          "advisor": {
+            "text": "Prof. Azra Ismail",
+            "url": "https://www.azraismail.me/"
+          },
           "period": "Sep. 2024 – May 2026",
+          "logo": "figures/research/emory-university.png",
           "topics": [
             "Data for Social Good"
           ],
-          "bullets": [
-            "Maintain a WhatsApp education bot (Python, Twilio) for MakerGhat, an India-based organization, that helps 15,000+ teachers document lesson plans and teaching activities, reaching 600,000+ students and 10,000+ educational projects.",
-            "Analyzed nearly 1,000 user data points in an interactive dashboard (JavaScript, Python, HTML) and built an offline-first Android app for classroom session recording with Google Sheets validation, offline caching, and secure Drive sync."
-          ]
+          "tldr": "Maintained a WhatsApp education bot for MakerGhat, analyzed usage with an interactive dashboard, and built an offline-first Android app for classroom reporting."
         },
         {
           "id": "polymath-reu",
-          "titleParts": [
-            "Research Assistant at ",
-            {
-              "text": "Polymath Jr REU Summer Program",
-              "url": "https://geometrynyc.wixsite.com/polymathreu"
-            }
-          ],
+          "title": "Research Assistant",
+          "institution": "Polymath Jr REU Summer Program",
+          "institutionUrl": "https://geometrynyc.wixsite.com/polymathreu",
           "period": "Jun. 2025 – Aug. 2025",
+          "logo": "figures/research/polymath-jr.jpg",
           "topics": [
             "Epidemic Modeling"
           ],
-          "bullets": [
-            "Developed and analyzed ordinary differential equation models of the community transmission of Clostridioides difficile (C. difficile), implementing simulations in MATLAB and R.",
-            "Worked with the team to evaluate mitigation strategies and identify optimal interventions for controlling community spread."
-          ]
+          "tldr": "Modeled community transmission of Clostridioides difficile with differential equations to compare strategies for reducing its spread."
         }
       ]
     }

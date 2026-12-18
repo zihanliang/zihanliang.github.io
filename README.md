@@ -78,8 +78,14 @@ search crawlers can read the complete content without executing JavaScript.
 ## Local Development
 
 1. Install Quarto, XeLaTeX, `latexmk`, and Poppler (and the TeX packages the LaTeX notes use,
-   for their web versions). To rebuild the Chinese font subsets, also install
-   `pip install fonttools brotli`.
+   for their web versions). Set up the Python environment for building the Chinese font subsets:
+
+```bash
+python3 -m venv ~/.venvs/zihanliang-site
+source ~/.venvs/zihanliang-site/bin/activate
+python -m pip install fonttools brotli
+```
+
 2. Build the CV assets from the repository root:
 
 ```bash
@@ -89,13 +95,18 @@ pdftoppm -f 1 -l 1 -singlefile -r 200 -png cv.pdf cv-first-page
 cd ..
 ```
 
-3. Render or preview the site:
+3. Render the whole site with the virtual environment active, then serve the rendered pages:
 
 ```bash
 node scripts/render-static-content.mjs
 node scripts/build-note-sources.mjs
-quarto preview
+quarto render
+python3 -m http.server 4321 --bind 127.0.0.1 --directory docs
 ```
+
+Open [the local preview](http://127.0.0.1:4321/). Serving `docs/` keeps page navigation
+independent of Quarto's render hooks. After an edit, run `quarto render` again in another
+terminal with the virtual environment active, then refresh the page.
 
 The explicit generation commands are needed after a clean clone because the CV
 assets, generated HTML fragments, and reader-page stubs are intentionally not

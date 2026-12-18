@@ -40,7 +40,7 @@
           "id": "causal-graph-workbench",
           "title": "Causal Graph Workbench",
           "titleUrl": "https://www.zihanliang.com/causal-graph-workbench/",
-          "tldr": "Takes a causal graph and a dataset and returns the variables to adjust for, the estimated effect, and the arrows the conclusion rests on. Runs entirely in the browser, so data is never uploaded.",
+          "tldr": "Uses a causal graph and a dataset to identify adjustment variables, estimate the effect, and show which arrows the estimate rests on, with all data processed in the browser.",
           "year": "2026",
           "kind": "Web app",
           "images": {

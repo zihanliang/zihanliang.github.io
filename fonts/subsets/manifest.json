@@ -2,26 +2,26 @@
   "alibaba-puhuiti-400.woff2": {
     "source": "fonts/AlibabaPuHuiTi/AlibabaPuHuiTi-2-55-Regular.ttf",
     "characters": 369,
-    "bytes": 39492,
-    "signature": "fd6ba84a64cffcbaa23c4b046fc7e5b96f74d4628fd60ddd1b2cf284603b468a"
+    "bytes": 39524,
+    "signature": "ad148102cbc0402461df8b83674cfe83252e56d9d627455f1affaadd586ef81e"
   },
   "alibaba-puhuiti-500.woff2": {
     "source": "fonts/AlibabaPuHuiTi/AlibabaPuHuiTi-2-65-Medium.ttf",
     "characters": 369,
-    "bytes": 38880,
-    "signature": "d07b9185d6143d237e3175bdbaca0272bb3078854815147ab90e8e46d7e594b1"
+    "bytes": 38868,
+    "signature": "c0760d50dfb0fc0b1ab9079dbc849d410b07fe239032e2cd1ab25ed7f53c2d5c"
   },
   "alibaba-puhuiti-600.woff2": {
     "source": "fonts/AlibabaPuHuiTi/AlibabaPuHuiTi-2-75-SemiBold.ttf",
     "characters": 369,
-    "bytes": 39300,
-    "signature": "192df3c172db9bf882f5431758cd701ec920f28146839f9f3b570d7c65fa6285"
+    "bytes": 39420,
+    "signature": "c64e760f9245c12c9d4a7d83ef4e6df1457b8d513d22eda463d6b2699e77eae4"
   },
   "alibaba-puhuiti-700.woff2": {
     "source": "fonts/AlibabaPuHuiTi/AlibabaPuHuiTi-2-85-Bold.ttf",
     "characters": 369,
-    "bytes": 38824,
-    "signature": "e7241cb550f8c75f45a20efbb260ff6c4856a1941639809beb25e2fb27f591ea"
+    "bytes": 38844,
+    "signature": "d9e288d80c61624e71eeb22a353f04ba0b64a182f2eef0837142561891b4c009"
   },
   "lxgw-wenkai-700.woff2": {
     "source": "fonts/LXGWWenKai/LXGWWenKai-Bold.ttf",

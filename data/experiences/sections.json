@@ -65,12 +65,9 @@
         {
           "id": "emory-ml-ta",
           "short": "Emory ML TA",
-          "org": "Emory University",
+          "org": "Emory University Department of Data and Decision Sciences",
           "role": "Teaching Assistant and Grader · Machine Learning",
           "period": "Jan. 2026 – May 2026",
-          "details": [
-            "Department of Data and Decision Sciences"
-          ],
           "summary": "Graded assignments and exams for an undergraduate machine learning course with timely, constructive feedback, and answered students' questions on concepts and coursework."
         },
         {
@@ -80,13 +77,7 @@
           "orgUrl": "https://www.awesomemath.org/summer-program/overview/program-information/",
           "role": "Teaching Assistant and Grader · Algebra for Mathematical Olympiads",
           "period": "Jun. 2025 – Aug. 2025",
-          "summary": "Supported instruction for high school students, mentored them through challenging problems, and handled homework solutions, grading, and exam evaluation for competition preparation.",
-          "highlights": [
-            "Inequalities",
-            "Factoring techniques",
-            "Trigonometry",
-            "Systems of equations"
-          ]
+          "summary": "Supported instruction for high school students, mentored them through challenging problems, and handled homework solutions, grading, and exam evaluation for competition preparation."
         }
       ]
     },

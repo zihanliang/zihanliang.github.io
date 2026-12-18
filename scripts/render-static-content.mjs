@@ -128,22 +128,17 @@ function renderResearchAuthors(authors) {
   );
 }
 
-function renderResearchTagRow(entry) {
-  const topics = (entry.topics || [])
-    .map((topic) => `<li>${escapeHtml(topic)}</li>`)
-    .join("");
-  const resourceLinks = renderResourceLinks(entry);
-  if (!topics && !resourceLinks) return "";
-  return `
-    <div class="pub-tag-row">
-      ${topics ? `<ul class="pub-topics">${topics}</ul>` : ""}
-      ${resourceLinks}
-    </div>
-  `;
+function renderPublicationMeta(entry, years, venue) {
+  const parts = [
+    venue && `<strong>${renderTitlePart(venue)}</strong>`,
+    years && `<span>${years}</span>`,
+    entry.badge && `<span class="publication-badge">${escapeHtml(entry.badge)}</span>`,
+  ].filter(Boolean);
+  return parts.length ? `<p class="publication-meta">${parts.join("\n")}</p>` : "";
 }
 
 // Papers carry an explicit year and venue; projects fall back to their period.
-function renderResearchEntry(entry, today) {
+function renderResearchEntry(entry, today, singleColumn) {
   const range = entry.year ? null : parsePeriod(entry.period, today);
   const years = entry.year ? escapeHtml(entry.year) : renderExperienceYears(range);
   const venue = entry.venueShort || (range ? entry.period : "");
@@ -156,31 +151,65 @@ function renderResearchEntry(entry, today) {
   const footnote = entry.footnote
     ? `<p class="scholar-footnote">${escapeHtml(entry.footnote)}</p>`
     : "";
-  return `
-    <article class="exp-entry pub-entry" id="${escapeHtml(entry.id || "")}">
+  const resourceLinks = renderResourceLinks(entry);
+  const citation = singleColumn ? renderPublicationMeta(entry, years, venue) : `
       <div class="exp-when">
         <p class="exp-years">${years}</p>
         ${venue ? `<p class="exp-period">${escapeHtml(venue)}</p>` : ""}
         ${entry.badge ? `<p class="pub-badge">${escapeHtml(entry.badge)}</p>` : ""}
-      </div>
+      </div>`;
+  return `
+    <article class="exp-entry pub-entry${singleColumn ? " publication-entry" : ""}" id="${escapeHtml(entry.id || "")}">
+      ${citation}
       <div class="exp-body">
         <h3 class="pub-title">${renderResearchTitle(entry)}</h3>
         ${meta ? `<p class="scholar-meta pub-meta">${meta}</p>` : ""}
-        ${renderResearchTagRow(entry)}
+        ${!singleColumn && resourceLinks ? `<div class="pub-resource-row">${resourceLinks}</div>` : ""}
         ${entry.tldr ? `<p class="pub-tldr">${escapeHtml(entry.tldr)}</p>` : ""}
         ${renderResearchBulletList(entry.bullets || [])}
         ${footnote}
       </div>
+      ${singleColumn ? resourceLinks : ""}
+    </article>
+  `;
+}
+
+function renderResearchAssistantship(entry) {
+  const institution = entry.institutionUrl
+    ? { text: entry.institution, url: entry.institutionUrl }
+    : entry.institution;
+  const details = [
+    entry.department && escapeHtml(entry.department),
+    entry.lab && renderTitlePart(entry.lab),
+    entry.advisor && `With ${renderTitlePart(entry.advisor)}`,
+  ].filter(Boolean).join(" · ");
+  return `
+    <article class="exp-entry pub-entry assistantship-entry" id="${escapeHtml(entry.id || "")}">
+      ${renderPublicationMeta(entry, escapeHtml(entry.period), institution)}
+      <div class="assistantship-body">
+        <h3 class="pub-title">${renderResearchTitle(entry)}</h3>
+        ${details ? `<p class="scholar-meta">${details}</p>` : ""}
+        ${entry.tldr ? `<p class="pub-tldr">${escapeHtml(entry.tldr)}</p>` : ""}
+      </div>
+      ${entry.logo ? `<div class="assistantship-logo"><img src="${escapeHtml(entry.logo)}" alt="" loading="lazy" decoding="async"></div>` : ""}
     </article>
   `;
 }
 
 function renderResearchSection(section, index, today) {
+  const singleColumn = ["publications", "manuscripts", "theses"].includes(section.id);
+  const entries = section.entries || [];
+  const entriesHtml = section.id === "collaborative-projects"
+    ? entries.map(renderResearchAssistantship).join("")
+    : entries.map((entry) => renderResearchEntry(entry, today, singleColumn)).join("");
   return `
     <section class="exp-section" id="${escapeHtml(section.id || "")}">
-      <h2 class="section-title exp-section-title"><span class="exp-section-index">0${index + 1}</span>${escapeHtml(section.title)}</h2>
+      <h2 class="section-title research-section-title">
+        <span class="research-section-marker" aria-hidden="true">${String(index + 1).padStart(2, "0")}</span>
+        ${escapeHtml(section.title)}
+      </h2>
       <div class="exp-list pub-list">
-        ${(section.entries || []).map((entry) => renderResearchEntry(entry, today)).join("")}
+        ${entriesHtml}
       </div>
     </section>
   `;
@@ -260,14 +289,14 @@ function renderExperienceMore(more) {
 
 function renderExperienceEntry(entry, today) {
   const range = parsePeriod(entry.period, today);
-  const isCurrent = Boolean(range && range.start <= today && today < range.end);
+  const isCurrent = range && range.start <= today && (range.endYear === null || today < range.end);
   const org = entry.orgUrl
     ? `<a href="${entry.orgUrl}" target="_blank" rel="noopener noreferrer">${entry.org}</a>`
     : `<span>${entry.org}</span>`;
   return `
     <article class="exp-entry${isCurrent ? " is-current" : ""}" id="${entry.id}">
       <div class="exp-when">
-        <p class="exp-years">${renderExperienceYears(range)}</p>
+        <p class="exp-years" aria-hidden="true">${renderExperienceYears(range)}</p>
         <p class="exp-period">${entry.period || ""}</p>
         ${isCurrent ? `<p class="exp-now">Now</p>` : ""}
       </div>
@@ -287,7 +316,10 @@ function renderExperienceEntry(entry, today) {
 function renderExperienceSection(section, index, today) {
   return `
     <section class="exp-section" id="${section.id}">
-      <h2 class="section-title exp-section-title"><span class="exp-section-index">0${index + 1}</span>${section.title}</h2>
+      <h2 class="section-title exp-section-title">
+        <span class="exp-section-index" aria-hidden="true">${String(index + 1).padStart(2, "0")}</span>
+        ${section.title}
+      </h2>
       <div class="exp-list">
         ${(section.entries || []).map((entry) => renderExperienceEntry(entry, today)).join("")}
       </div>
@@ -518,14 +550,19 @@ function toZhCompactExperience(entry) {
 }
 
 function renderZhCompactEntry(entry) {
-  const period = entry?.period
-    ? `<div class="zh-entry-details"><span class="zh-entry-period">${escapeHtml(entry.period)}</span></div>`
-    : "";
+  const institution = entry?.institutionUrl
+    ? { text: entry.institution, url: entry.institutionUrl }
+    : entry?.institution;
+  const details = [
+    institution && `<span>${renderTitlePart(institution)}</span>`,
+    entry?.lab && `<span>${renderTitlePart(entry.lab)}</span>`,
+    entry?.period && `<span class="zh-entry-period">${escapeHtml(entry.period)}</span>`,
+  ].filter(Boolean).join("");
   return `
     <article class="scholar-entry zh-list-entry zh-compact-entry">
       <div class="zh-entry-content">
         <h3 class="scholar-entry-title">${renderZhTitle(entry)}</h3>
-        ${period}
+        ${details ? `<div class="zh-entry-details">${details}</div>` : ""}
       </div>
     </article>
   `;
@@ -750,9 +787,7 @@ function renderProjectAward(award) {
   return `<p class="project-card-award">${text}${award.prize ? `<span> · ${escapeHtml(award.prize)}</span>` : ""}</p>`;
 }
 
-// One project as a card: a plate with its real interface (an optional phone
-// inset stands at the lower right), then its kind, name, award, one sentence,
-// collaborators, and links. The title link covers the whole card.
+// Name and summary introduce the interface preview. The title link covers the card.
 function renderProjectCard(entry, { eager }) {
   const { main, inset } = entry.images || {};
   const href = entry.titleUrl || Object.values(entry.links || {})[0] || "";
@@ -760,19 +795,21 @@ function renderProjectCard(entry, { eager }) {
   const meta = [entry.year, entry.kind].filter(Boolean).map(escapeHtml).join('<span aria-hidden="true"> · </span>');
   return `
     <article class="project-card" id="${escapeHtml(entry.id || "")}" data-reveal>
-      <div class="project-plate${inset ? " has-inset" : ""}${main ? "" : " is-empty"}">
-        ${renderProjectImage(main, "project-plate-main", { eager })}
-        ${inset ? renderProjectImage(inset, "project-plate-inset", { eager }) : ""}
-      </div>
-      <div class="project-card-body">
+      <div class="project-card-intro">
         ${meta ? `<p class="project-card-meta">${meta}</p>` : ""}
         <h3 class="project-card-title">${
           href
             ? `<a class="project-card-link" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${title}</a>`
             : title
         }</h3>
-        ${renderProjectAward(entry.award)}
         ${entry.tldr ? `<p class="project-card-text">${escapeHtml(entry.tldr)}</p>` : ""}
+      </div>
+      <div class="project-plate${inset ? " has-inset" : ""}${main ? "" : " is-empty"}">
+        ${renderProjectImage(main, "project-plate-main", { eager })}
+        ${inset ? renderProjectImage(inset, "project-plate-inset", { eager }) : ""}
+      </div>
+      <div class="project-card-details">
+        ${renderProjectAward(entry.award)}
         ${entry.with ? `<p class="project-card-with">With ${escapeHtml(entry.with)}</p>` : ""}
         ${renderProjectLinks(entry.links)}
       </div>
@@ -793,7 +830,7 @@ function renderProjectsPage(data) {
     .map(
       (section) => `
   <section class="projects-group" id="${escapeHtml(section.id || "")}">
-    ${section.title ? `<h2 class="projects-group-title">${escapeHtml(section.title)}</h2>` : ""}
+    ${section.title ? `<h2 class="section-title projects-group-title">${escapeHtml(section.title)}</h2>` : ""}
     <div class="project-grid">${section.entries.map((entry) => renderProjectCard(entry, { eager: index++ < 2 })).join("")}</div>
   </section>`
     )

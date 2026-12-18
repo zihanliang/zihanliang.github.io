@@ -18,7 +18,7 @@ function markContentReady() {
 }
 
 async function fetchJson(file) {
-  const response = await fetch(file);
+  const response = await fetch(file, { cache: "no-cache" });
   if (!response.ok) {
     throw new Error(`Failed to fetch ${file}: ${response.status}`);
   }
@@ -114,18 +114,13 @@ function renderAuthors(authors) {
   );
 }
 
-function renderTagRow(entry) {
-  const topics = (entry.topics || [])
-    .map((topic) => `<li>${escapeHtml(topic)}</li>`)
-    .join("");
-  const resourceLinks = renderResourceLinks(entry);
-  if (!topics && !resourceLinks) return "";
-  return `
-    <div class="pub-tag-row">
-      ${topics ? `<ul class="pub-topics">${topics}</ul>` : ""}
-      ${resourceLinks}
-    </div>
-  `;
+function renderPublicationMeta(entry, years, venue) {
+  const parts = [
+    venue && `<strong>${renderTitlePart(venue)}</strong>`,
+    years && `<span>${years}</span>`,
+    entry.badge && `<span class="publication-badge">${escapeHtml(entry.badge)}</span>`,
+  ].filter(Boolean);
+  return parts.length ? `<p class="publication-meta">${parts.join("\n")}</p>` : "";
 }
 
 function renderBulletList(items, level = 0) {
@@ -144,7 +139,7 @@ function renderBulletItem(item, level) {
 }
 
 // Papers carry an explicit year and venue; projects fall back to their period.
-function renderEntry(entry, today) {
+function renderEntry(entry, today, singleColumn) {
   const range = entry.year ? null : parsePeriod(entry.period, today);
   const years = entry.year ? escapeHtml(entry.year) : renderYears(range);
   const venue = entry.venueShort || (range ? entry.period : "");
@@ -158,31 +153,63 @@ function renderEntry(entry, today) {
   const footnote = entry.footnote
     ? `<p class="scholar-footnote">${escapeHtml(entry.footnote)}</p>`
     : "";
-
-  return `
-    <article class="exp-entry pub-entry" id="${escapeHtml(entry.id || "")}">
+  const resourceLinks = renderResourceLinks(entry);
+  const citation = singleColumn ? renderPublicationMeta(entry, years, venue) : `
       <div class="exp-when">
         <p class="exp-years">${years}</p>
         ${venue ? `<p class="exp-period">${escapeHtml(venue)}</p>` : ""}
         ${entry.badge ? `<p class="pub-badge">${escapeHtml(entry.badge)}</p>` : ""}
-      </div>
+      </div>`;
+  return `
+    <article class="exp-entry pub-entry${singleColumn ? " publication-entry" : ""}" id="${escapeHtml(entry.id || "")}">
+      ${citation}
       <div class="exp-body">
         <h3 class="pub-title">${renderTitle(entry)}</h3>
         ${meta ? `<p class="scholar-meta pub-meta">${meta}</p>` : ""}
-        ${renderTagRow(entry)}
+        ${!singleColumn && resourceLinks ? `<div class="pub-resource-row">${resourceLinks}</div>` : ""}
         ${entry.tldr ? `<p class="pub-tldr">${escapeHtml(entry.tldr)}</p>` : ""}
         ${renderBulletList(entry.bullets || [])}
         ${footnote}
       </div>
+      ${singleColumn ? resourceLinks : ""}
+    </article>
+  `;
+}
+
+function renderAssistantship(entry) {
+  const institution = entry.institutionUrl
+    ? { text: entry.institution, url: entry.institutionUrl }
+    : entry.institution;
+  const details = [
+    entry.department && escapeHtml(entry.department),
+    entry.lab && renderTitlePart(entry.lab),
+    entry.advisor && `With ${renderTitlePart(entry.advisor)}`,
+  ].filter(Boolean).join(" · ");
+  return `
+    <article class="exp-entry pub-entry assistantship-entry" id="${escapeHtml(entry.id || "")}">
+      ${renderPublicationMeta(entry, escapeHtml(entry.period), institution)}
+      <div class="assistantship-body">
+        <h3 class="pub-title">${renderTitle(entry)}</h3>
+        ${details ? `<p class="scholar-meta">${details}</p>` : ""}
+        ${entry.tldr ? `<p class="pub-tldr">${escapeHtml(entry.tldr)}</p>` : ""}
+      </div>
+      ${entry.logo ? `<div class="assistantship-logo"><img src="${escapeHtml(entry.logo)}" alt="" loading="lazy" decoding="async"></div>` : ""}
     </article>
   `;
 }
 
 function renderSection(section, index, today) {
-  const entriesHtml = (section.entries || []).map((entry) => renderEntry(entry, today)).join("");
+  const singleColumn = ["publications", "manuscripts", "theses"].includes(section.id);
+  const entries = section.entries || [];
+  const entriesHtml = section.id === "collaborative-projects"
+    ? entries.map(renderAssistantship).join("")
+    : entries.map((entry) => renderEntry(entry, today, singleColumn)).join("");
   return `
     <section class="exp-section" id="${escapeHtml(section.id || "")}">
-      <h2 class="section-title exp-section-title"><span class="exp-section-index">0${index + 1}</span>${escapeHtml(section.title)}</h2>
+      <h2 class="section-title research-section-title">
+        <span class="research-section-marker" aria-hidden="true">${String(index + 1).padStart(2, "0")}</span>
+        ${escapeHtml(section.title)}
+      </h2>
       <div class="exp-list pub-list">
         ${entriesHtml}
       </div>

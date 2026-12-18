@@ -144,15 +144,20 @@ function renderPaperEntry(entry) {
 }
 
 function renderCompactEntry(entry) {
-  const period = entry?.period
-    ? `<div class="zh-entry-details"><span class="zh-entry-period">${escapeHtml(entry.period)}</span></div>`
-    : "";
+  const institution = entry?.institutionUrl
+    ? { text: entry.institution, url: entry.institutionUrl }
+    : entry?.institution;
+  const details = [
+    institution && `<span>${renderTitlePart(institution)}</span>`,
+    entry?.lab && `<span>${renderTitlePart(entry.lab)}</span>`,
+    entry?.period && `<span class="zh-entry-period">${escapeHtml(entry.period)}</span>`,
+  ].filter(Boolean).join("");
 
   return `
     <article class="scholar-entry zh-list-entry zh-compact-entry">
       <div class="zh-entry-content">
         <h3 class="scholar-entry-title">${renderTitle(entry)}</h3>
-        ${period}
+        ${details ? `<div class="zh-entry-details">${details}</div>` : ""}
       </div>
     </article>
   `;

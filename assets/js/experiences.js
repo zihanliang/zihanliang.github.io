@@ -10,7 +10,7 @@ function markContentReady() {
 }
 
 async function fetchJson(file) {
-  const response = await fetch(file);
+  const response = await fetch(file, { cache: "no-cache" });
   if (!response.ok) {
     throw new Error(`Failed to fetch ${file}: ${response.status}`);
   }
@@ -96,12 +96,12 @@ function renderMore(more) {
 
 function renderEntry(entry, today) {
   const range = parsePeriod(entry.period, today);
-  const isCurrent = Boolean(range && range.start <= today && today < range.end);
+  const isCurrent = range && range.start <= today && (range.endYear === null || today < range.end);
 
   return `
     <article class="exp-entry${isCurrent ? " is-current" : ""}" id="${entry.id}">
       <div class="exp-when">
-        <p class="exp-years">${renderYears(range)}</p>
+        <p class="exp-years" aria-hidden="true">${renderYears(range)}</p>
         <p class="exp-period">${entry.period || ""}</p>
         ${isCurrent ? `<p class="exp-now">Now</p>` : ""}
       </div>
@@ -122,7 +122,10 @@ function renderSection(section, index, today) {
   const entriesHtml = (section.entries || []).map((entry) => renderEntry(entry, today)).join("");
   return `
     <section class="exp-section" id="${section.id}">
-      <h2 class="section-title exp-section-title"><span class="exp-section-index">0${index + 1}</span>${section.title}</h2>
+      <h2 class="section-title exp-section-title">
+        <span class="exp-section-index" aria-hidden="true">${String(index + 1).padStart(2, "0")}</span>
+        ${section.title}
+      </h2>
       <div class="exp-list">
         ${entriesHtml}
       </div>

@@ -11,8 +11,8 @@ title-block: false
 <div class="site-shell deadlines-page" aria-label="AI conference deadlines">
   <header class="deadlines-hero">
     <div class="deadlines-hero-copy">
-      <h2 class="section-title deadlines-title">AI Conference Deadlines</h2>
-      <p class="deadlines-intro">
+      <h2 class="section-title page-first-title deadlines-title">AI Conference Deadlines</h2>
+      <p class="exp-intro deadlines-intro">
         Upcoming submission deadlines across machine learning, computer vision,
         natural language processing, robotics, and related fields.
       </p>
