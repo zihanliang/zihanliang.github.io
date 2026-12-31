@@ -27,7 +27,7 @@ Source repository for a personal academic website (Quarto + vanilla frontend).
 
 - `data/home/`: Home modules (hero/about/research/news/beyond/contact)
 - `data/navigation.json`: Navbar visibility controls (applied to the pages at build time)
-- `data/research/sections.json`: Publications, manuscripts, theses, research assistantships
+- `data/research/sections.json`: Publications, theses, research assistantships
 - `data/projects/sections.json`: Projects, shown as a grid of equal cards in file order. Each entry takes
   `title`, `titleUrl` (where the card leads), `year`, `kind`, `tldr` (one sentence), `with`
   (collaborators), `award` (`place`, `event`, `prize`), `images.main` (an interface screenshot) and an
